@@ -1,25 +1,21 @@
 print:
-  name: ESC/POS Drucken
+  name: ESC/POS Print
   description: >
-    Sendet formatierte Inhalte (Text, Bilder, QR-Codes, Barcodes)
-    an den über die Benutzeroberfläche konfigurierten ESC/POS-Drucker.
-    IP-Adresse und Port werden aus der Integrationseinstellung verwendet.
+    Sends a List of objects (Text, QR-Code, Image, Barcode) to the printer
   fields:
     content:
       name: Druckinhalt
       description: >
-        Liste von Druckelementen in der gewünschten Reihenfolge.
-        Jedes Element ist genau eines der folgenden:
-        text, image, qr oder barcode.
+        List of elements to print
       required: true
       example:
         - text:
-            value: "Produktionsbericht Nr. 42"
+            value: "This is a Text"
             align: center
             bold: true
             font_size: 2
         - qr:
-            value: "https://fabrik.intern/bericht/42"
+            value: "Oh, Look! A QR-Code!"
             size: 6
             error_correction: M
         - barcode:
