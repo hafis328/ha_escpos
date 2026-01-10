@@ -17,8 +17,9 @@ class EscPosPrinter:
                 self._print_qr(item["qr"])
             elif "barcode" in item:
                 self._print_barcode(item["barcode"])
+            elif "cut" in item:
+                self.printer.cut()
 
-        self.printer.cut()
         self.printer.close()
 
     def _print_text(self, cfg):
